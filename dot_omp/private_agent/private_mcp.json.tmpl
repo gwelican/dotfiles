@@ -1,27 +1,33 @@
 {{- $secrets := include (joinPath .chezmoi.sourceDir "secrets.yaml.age") | decrypt | fromYaml -}}
 {{- $base := $secrets.mcp_base_url -}}
 {{- $tok := $secrets.mcp_bearer_token -}}
-{{- /* toolhive servers: label -> (url path, enabled). Add one line to provision a server. */ -}}
-{{- $toolhive := dict
-  "arr" (list "arr" false)
-  "comfyui" (list "comfyui-mcp" false)
-  "crw" (list "crw-mcp" true)
-  "donetick" (list "donetick" true)
-  "flux" (list "flux" false)
-  "ghostfolio" (list "ghostfolio-mcp" false)
-  "grafana" (list "grafana-mcp" false)
-  "home-assistant" (list "ha" false)
-  "homebox" (list "homebox-mcp" false)
-  "hydrawise" (list "hydrawise-mcp" false)
-  "jellyfin" (list "jellyfin-mcp" false)
-  "prometheus" (list "prometheus-mcp" false)
-  "telegram" (list "telegram-mcp" false)
-  "unifi" (list "unifi" false)
-  "woodpecker-mcp" (list "woodpecker-mcp" true)
--}}
-{{- $servers := dict -}}
-{{- range $name, $cfg := $toolhive -}}
-{{- $_ := set $servers $name (dict "type" "http" "url" (printf "%s/%s/mcp" $base (index $cfg 0)) "headers" (dict "Authorization" (printf "Bearer %s" $tok)) "enabled" (index $cfg 1)) -}}
-{{- end -}}
-{{- $_ := set $servers "rea" (dict "type" "stdio" "command" "/var/home/gwelican/.local/share/mise/shims/rea" "args" (list "mcp") "env" (dict "GHIDRA_INSTALL_DIR" "/home/gwelican/ghidra/ghidra_12.1.4_PUBLIC" "JAVA_HOME" "/home/gwelican/.local/share/flatpak/app/org.ghidra_sre.Ghidra/current/active/files/jdk") "enabled" true) -}}
-{{ dict "$schema" "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json" "mcpServers" $servers | toPrettyJson }}
+{{- $home := .chezmoi.homeDir -}}
+{{- /* ToolHive servers: CR name = route prefix = client key. Add one name per server. */ -}}
+{{- $names := list "arr" "comfyui" "crw" "donetick" "flux" "ghostfolio" "grafana" "homeassistant" "homebox" "hydrawise" "jellyfin" "prometheus" "telegram" "unifi" "woodpecker" -}}
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+{{- range $n := $names }}
+    "{{ $n }}": { "type": "http", "url": "{{ $base }}/{{ $n }}/mcp", "headers": { "Authorization": "Bearer {{ $tok }}" }, "enabled": false, "instructions": false },
+{{- end }}
+    "scanruler": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "scanruler-mcp@latest", "--tools", "compact", "--out", "{{ $home }}/ScanRuler"],
+      "timeout": 60000,
+      "enabled": false,
+      "instructions": false
+    },
+    "rea": {
+      "type": "stdio",
+      "command": "{{ $home }}/.local/share/mise/shims/rea",
+      "args": ["mcp"],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "{{ $home }}/ghidra/ghidra_12.1.4_PUBLIC",
+        "JAVA_HOME": "{{ $home }}/.local/share/flatpak/app/org.ghidra_sre.Ghidra/current/active/files/jdk"
+      },
+      "enabled": false,
+      "instructions": false
+    }
+  }
+}
