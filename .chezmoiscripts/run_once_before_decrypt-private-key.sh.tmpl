@@ -1,10 +1,16 @@
 #!/bin/sh
+key="{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt"
+mkdir -p "$(dirname "$key")"
 
-key="${HOME}/.config/chezmoi/key.txt"
-mkdir -p "~/.config/chezmoi"
-
-if [ ! -f "${key}" ]; then
-    chezmoi age decrypt --output "${key}" --passphrase "{{ .chezmoi.sourceDir }}/key.txt.age"
-    chmod 600 "${key}"
+if [ ! -f "$key" ]; then
+    chezmoi age decrypt --output "$key" --passphrase "{{ .chezmoi.sourceDir }}/key.txt.age"
 fi
-
+if ! grep -q AGE-SECRET-KEY-PQ "$key"; then
+    if command -v op >/dev/null 2>&1; then
+        op read "op://{{ .vault }}/chezmoi-age-pq/key_b64" | base64 -d >> "$key"
+    else
+        echo "chezmoi: pq identity missing from $key; sign into op with item chezmoi-age-pq, or append key-pq.txt" >&2
+        exit 1
+    fi
+fi
+chmod 600 "$key"
