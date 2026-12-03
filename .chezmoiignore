@@ -11,4 +11,7 @@ Library/Application Support/lazygit/config.yml
 .config/aichat/config.yaml
 .config/lazygit/config.yaml
 {{ end }}
+{{ if eq .chezmoi.hostname "nexus" }}
+.config/mise/conf.d/1password.toml
+{{ end }}
 key.txt.age
