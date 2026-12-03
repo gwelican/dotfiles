@@ -3,7 +3,7 @@
   "private": true,
   "dependencies": {
     "@dietrichgebert/ponytail": "https://github.com/DietrichGebert/ponytail",
-    "@eleboucher/pi-memini": "npm:@eleboucher/pi-memini@0.7.38",
+    "@eleboucher/pi-memini": "npm:@eleboucher/pi-memini@0.7.39",
     "pi-lean-ctx": "npm:pi-lean-ctx@3.10.0",
     "pi-token-meter": "^0.1.0"
   }
