@@ -8,14 +8,14 @@
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
   "mcpServers": {
 {{- range $n := $names }}
-    "{{ $n }}": { "type": "http", "url": "{{ $base }}/{{ $n }}/mcp", "headers": { "Authorization": "Bearer {{ $tok }}" }, "enabled": false, "instructions": false },
+    "{{ $n }}": { "type": "http", "url": "{{ $base }}/{{ $n }}/mcp", "headers": { "Authorization": "Bearer {{ $tok }}" }, "enabled": true, "instructions": false },
 {{- end }}
     "scanruler": {
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "scanruler-mcp@latest", "--tools", "compact", "--out", "{{ $home }}/ScanRuler"],
       "timeout": 60000,
-      "enabled": false,
+      "enabled": true,
       "instructions": false
     },
     "rea": {
@@ -26,7 +26,7 @@
         "GHIDRA_INSTALL_DIR": "{{ $home }}/ghidra/ghidra_12.1.4_PUBLIC",
         "JAVA_HOME": "{{ $home }}/.local/share/flatpak/app/org.ghidra_sre.Ghidra/current/active/files/jdk"
       },
-      "enabled": false,
+      "enabled": true,
       "instructions": false
     }
   }
