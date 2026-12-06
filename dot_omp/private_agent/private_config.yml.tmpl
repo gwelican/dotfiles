@@ -10,7 +10,7 @@ statusLine:
   preset: default
   showHookStatus: true
 modelRoles:
-  default: litellm/nexus/strata-swift15-qfn-iq2xs
+  default: llama/nexus/strata-swift15-qfn-iq2xs
   slow: llama/strata-swift15-qfn-iq2xs
   plan: llama/strata-swift15-qfn-iq2xs
   task: llama/strata-swift15-qfn-iq2xs
@@ -83,6 +83,10 @@ disabledProviders:
   - ollama
   - llama.cpp
   - openai
+  - amazon-bedrock
+  - bedrock-mantle
+  - groq
+  - anthropic
 composer:
   shape: band
 security:
