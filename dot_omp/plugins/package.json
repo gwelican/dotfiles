@@ -4,7 +4,7 @@
   "dependencies": {
     "@dietrichgebert/ponytail": "https://github.com/DietrichGebert/ponytail",
     "@eleboucher/pi-memini": "npm:@eleboucher/pi-memini@0.7.42",
-    "pi-lean-ctx": "npm:pi-lean-ctx@3.12.16",
+    "pi-lean-ctx": "npm:pi-lean-ctx@3.12.17",
     "pi-token-meter": "^0.1.0"
   }
 }
