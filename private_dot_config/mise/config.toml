@@ -40,7 +40,7 @@ yq = "4.54.3"
 
 zoxide = "0.11.0"
 bat = "0.26.1"
-atuin = "18.27.0"
+atuin = "18.28.0"
 chezmoi = "2.75.0"
 carapace = "1.8.6"
 direnv = "2.38.2"
