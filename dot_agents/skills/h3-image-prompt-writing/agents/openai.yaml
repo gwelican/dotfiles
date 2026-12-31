@@ -1,0 +1,4 @@
+interface:
+  display_name: "MiniMax-H3 Prompt Writing"
+  short_description: "Write MiniMax-H3-Image text-to-image and editing prompts (renderable via the MiniMax API) and MiniMax-H3 video prompts with dialogue and sound"
+  default_prompt: "Use $h3-image-prompt-writing to write an image or video prompt from my idea, brief, existing prompt, or reference images."
